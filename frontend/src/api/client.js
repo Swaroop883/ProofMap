@@ -1,3 +1,4 @@
+
 import {
   addLocalStartupFounder,
   draftLocalEmail,
@@ -16,25 +17,27 @@ import {
   validateLocalEmail,
 } from "../data/fallbackEngine.js";
 
+// Production backend URL is used when deploying to Render.
+// Local development continues to use localhost.
 const ENV_API_BASE =
   (typeof import.meta !== "undefined" &&
     import.meta.env &&
     import.meta.env.VITE_API_URL) ||
   "";
 
+const DEFAULT_API_BASE =
+  typeof import.meta !== "undefined" && import.meta.env?.PROD
+    ? "https://proofmap.onrender.com"
+    : "http://127.0.0.1:8000";
+
 function getCandidateBases() {
-  const bases = [];
-  if (ENV_API_BASE) bases.push(ENV_API_BASE.replace(/\/+$/, ""));
-  if (typeof window !== "undefined") {
-    bases.push("");
-  }
-  bases.push(
-    "http://127.0.0.1:8000",
-    "http://localhost:8000",
-    "http://127.0.0.1:8005",
-    "http://localhost:8005"
+  const configuredBase = (ENV_API_BASE || DEFAULT_API_BASE).replace(
+    /\/+$/,
+    ""
   );
-  return Array.from(new Set(bases));
+
+  // Never try localhost or the frontend's own domain in production.
+  return [configuredBase];
 }
 
 let preferredBase = null;
@@ -43,7 +46,10 @@ let pendingLocalProfileSync = false;
 
 async function tryFetchFromBase(base, path, options = {}) {
   const res = await fetch(`${base}${path}`, options);
-  const contentType = (res.headers.get("content-type") || "").toLowerCase();
+
+  const contentType = (
+    res.headers.get("content-type") || ""
+  ).toLowerCase();
 
   if (res.status >= 500) {
     const proxyErr = new Error("Backend gateway unavailable");
@@ -52,26 +58,30 @@ async function tryFetchFromBase(base, path, options = {}) {
   }
 
   if (!contentType.includes("application/json")) {
-    const nonJsonErr = new Error("Endpoint returned non-JSON response");
+    const nonJsonErr = new Error(
+      "Endpoint returned non-JSON response"
+    );
     nonJsonErr.isUnreachable = true;
     throw nonJsonErr;
   }
 
   const data = await res.json().catch(() => ({}));
+
   if (!res.ok) {
     const msg =
       typeof data?.detail === "string"
         ? data.detail
         : data?.detail?.message || "Request failed";
 
-    // Generic 404 "Not Found" or 405 means an older/different server is on that port.
-    // Mark as unreachable so we try the next port or fall back to fallbackEngine.js!
     if (
       res.status === 405 ||
       (res.status === 404 &&
-        (msg.toLowerCase() === "not found" || msg === "Request failed"))
+        (msg.toLowerCase() === "not found" ||
+          msg === "Request failed"))
     ) {
-      const routeMissingErr = new Error("Route not found on target server");
+      const routeMissingErr = new Error(
+        `Backend route not found: ${path}`
+      );
       routeMissingErr.isUnreachable = true;
       throw routeMissingErr;
     }
@@ -83,8 +93,14 @@ async function tryFetchFromBase(base, path, options = {}) {
     throw err;
   }
 
-  if (path === "/api/health" && data?.app && data.app !== "ProofMap") {
-    const wrongAppErr = new Error("Target server is not ProofMap");
+  if (
+    path === "/api/health" &&
+    data?.app &&
+    data.app !== "ProofMap"
+  ) {
+    const wrongAppErr = new Error(
+      "Target server is not ProofMap"
+    );
     wrongAppErr.isUnreachable = true;
     throw wrongAppErr;
   }
@@ -94,54 +110,76 @@ async function tryFetchFromBase(base, path, options = {}) {
 
 async function requestBackend(path, options = {}) {
   const candidates = getCandidateBases();
+
   const ordered =
     preferredBase !== null && candidates.includes(preferredBase)
-      ? [preferredBase, ...candidates.filter((b) => b !== preferredBase)]
+      ? [
+          preferredBase,
+          ...candidates.filter((b) => b !== preferredBase),
+        ]
       : candidates;
 
   let lastErr = null;
+
   for (const base of ordered) {
     try {
       const data = await tryFetchFromBase(base, path, options);
+
       preferredBase = base;
       backendOnline = true;
+
       return data;
     } catch (err) {
-      if (err?.name === "AbortError") throw err;
+      if (err?.name === "AbortError") {
+        throw err;
+      }
+
       if (err?.isBackendHttpError) {
         preferredBase = base;
         backendOnline = true;
         throw err;
       }
+
       if (preferredBase === base) {
         preferredBase = null;
       }
+
       lastErr = err;
     }
   }
 
   backendOnline = false;
-  const unreachableErr = lastErr || new Error("Backend unreachable");
+
+  const unreachableErr =
+    lastErr || new Error("Backend unreachable");
+
   unreachableErr.isUnreachable = true;
+
   throw unreachableErr;
 }
 
 async function syncPendingLocalProfileIfNeeded() {
   if (!pendingLocalProfileSync) return;
+
   const localProf = getLocalProfile().profile;
+
   if (!localProf || !localProf.email) {
     pendingLocalProfileSync = false;
     return;
   }
+
   try {
     await requestBackend("/api/profile/save", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(localProf),
     });
+
     pendingLocalProfileSync = false;
   } catch {
-    // Keep pending flag if backend is still unavailable
+    // Keep pending flag if backend is still unavailable.
   }
 }
 
@@ -150,9 +188,13 @@ async function withFallback(backendCall, localFallbackCall) {
     await syncPendingLocalProfileIfNeeded();
     return await backendCall();
   } catch (err) {
-    if (err?.name === "AbortError" || err?.isBackendHttpError) {
+    if (
+      err?.name === "AbortError" ||
+      err?.isBackendHttpError
+    ) {
       throw err;
     }
+
     return await localFallbackCall();
   }
 }
@@ -170,19 +212,28 @@ export const api = {
     withFallback(
       async () => {
         const res = await requestBackend("/api/profile");
+
         if (res?.profile) {
           syncProfileToLocalState(res.profile);
         } else {
           const localProf = getLocalProfile().profile;
+
           if (localProf && localProf.email) {
-            const saved = await requestBackend("/api/profile/save", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(localProf),
-            });
+            const saved = await requestBackend(
+              "/api/profile/save",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(localProf),
+              }
+            );
+
             return { profile: saved.profile };
           }
         }
+
         return res;
       },
       () => getLocalProfile()
@@ -191,8 +242,15 @@ export const api = {
   loadDemoProfile: () =>
     withFallback(
       async () => {
-        const res = await requestBackend("/api/profile/demo", { method: "POST" });
-        if (res?.profile) syncProfileToLocalState(res.profile);
+        const res = await requestBackend(
+          "/api/profile/demo",
+          { method: "POST" }
+        );
+
+        if (res?.profile) {
+          syncProfileToLocalState(res.profile);
+        }
+
         return res;
       },
       () => {
@@ -204,16 +262,25 @@ export const api = {
   uploadCv: async (file) => {
     try {
       await syncPendingLocalProfileIfNeeded();
+
       const form = new FormData();
       form.append("file", file, file?.name || "resume.txt");
-      return await requestBackend("/api/profile/upload-cv", {
-        method: "POST",
-        body: form,
-      });
+
+      return await requestBackend(
+        "/api/profile/upload-cv",
+        {
+          method: "POST",
+          body: form,
+        }
+      );
     } catch (err) {
-      if (err?.isBackendHttpError && err?.status === 400) {
+      if (
+        err?.isBackendHttpError &&
+        err?.status === 400
+      ) {
         throw err;
       }
+
       return await uploadLocalCv(file);
     }
   },
@@ -221,12 +288,21 @@ export const api = {
   saveProfile: (payload) =>
     withFallback(
       async () => {
-        const res = await requestBackend("/api/profile/save", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (res?.profile) syncProfileToLocalState(res.profile);
+        const res = await requestBackend(
+          "/api/profile/save",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          }
+        );
+
+        if (res?.profile) {
+          syncProfileToLocalState(res.profile);
+        }
+
         return res;
       },
       () => {
@@ -245,7 +321,9 @@ export const api = {
     withFallback(
       () =>
         requestBackend(
-          `/api/matches/${encodeURIComponent(founderId)}?check_dns=${checkDns}`,
+          `/api/matches/${encodeURIComponent(
+            founderId
+          )}?check_dns=${checkDns}`,
           { signal }
         ),
       () => getLocalPersonDetail(founderId, checkDns, signal)
@@ -256,8 +334,13 @@ export const api = {
       () =>
         requestBackend("/api/outreach/draft", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ founder_id: founderId, step }),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            founder_id: founderId,
+            step,
+          }),
           signal,
         }),
       () => draftLocalEmail(founderId, step)
@@ -268,8 +351,14 @@ export const api = {
       () =>
         requestBackend("/api/outreach/validate", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ founder_id: founderId, subject, body }),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            founder_id: founderId,
+            subject,
+            body,
+          }),
           signal,
         }),
       () => validateLocalEmail(founderId, subject, body)
@@ -280,7 +369,9 @@ export const api = {
       () =>
         requestBackend("/api/outreach/send-test", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         }),
       () => sendLocalTestEmail(payload)
@@ -295,11 +386,16 @@ export const api = {
   updateTrackerStatus: (trackId, status) =>
     withFallback(
       () =>
-        requestBackend(`/api/outreach/tracker/${encodeURIComponent(trackId)}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status }),
-        }),
+        requestBackend(
+          `/api/outreach/tracker/${encodeURIComponent(trackId)}`,
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ status }),
+          }
+        ),
       () => updateLocalTrackerStatus(trackId, status)
     ),
 
@@ -308,7 +404,9 @@ export const api = {
       () =>
         requestBackend("/api/startups", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         }),
       () => addLocalStartupFounder(payload)
@@ -319,10 +417,14 @@ export const api = {
       () => {
         const form = new FormData();
         form.append("file", file, file?.name || "startups.csv");
-        return requestBackend("/api/startups/import-csv", {
-          method: "POST",
-          body: form,
-        });
+
+        return requestBackend(
+          "/api/startups/import-csv",
+          {
+            method: "POST",
+            body: form,
+          }
+        );
       },
       () => importLocalStartupsCsv(file)
     ),
