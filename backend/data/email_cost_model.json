@@ -1,0 +1,47 @@
+{
+  "cohort_size": 1000,
+  "currency": "INR",
+  "usd_to_inr_assumption": 84.0,
+  "note": "All figures below are transparent engineering estimates and assumptions, not measured commercial benchmark hit rates. This codebase implements pattern generation and DNS MX/SPF/DMARC inspection only; it does not execute live SMTP RCPT probing.",
+  "implemented_in_code": [
+    {
+      "stage": "Public-Data & Directory Ingestion",
+      "cost_inr": 0.0,
+      "cost_usd": 0.0,
+      "implemented": true,
+      "description": "Manual curation + CSV import of startups, founders, and public source URLs (GitHub, ArXiv, company pages)."
+    },
+    {
+      "stage": "Email Pattern Permutation",
+      "cost_inr": 0.0,
+      "cost_usd": 0.0,
+      "implemented": true,
+      "description": "Local RFC-5322 pattern generation (firstname@domain, first.last@domain, etc.) with prior confidence labels."
+    },
+    {
+      "stage": "Domain DNS Lookup (MX / SPF / DMARC)",
+      "cost_inr": 0.0,
+      "cost_usd": 0.0,
+      "implemented": true,
+      "description": "Free Google DNS-over-HTTPS queries confirming domain mail-exchange infrastructure (does not verify an individual mailbox)."
+    }
+  ],
+  "optional_production_estimates": [
+    {
+      "stage": "Optional External Mailbox Verifier API (Assumption)",
+      "estimated_cost_inr_per_1000": 250.0,
+      "estimated_cost_usd_per_1000": 3.0,
+      "implemented": false,
+      "description": "Estimated budget if integrating a third-party SMTP/catch-all verification API at scale (~$0.003/check)."
+    },
+    {
+      "stage": "Self-Hosted VPS Infrastructure (Assumption)",
+      "estimated_cost_inr_per_month": 420.0,
+      "estimated_cost_usd_per_month": 5.0,
+      "implemented": false,
+      "description": "Optional $5/month VPS for hosting the FastAPI backend and SQLite database; amortized to ~₹7–₹20 per 1,000 records depending on monthly volume."
+    }
+  ],
+  "total_implemented_tool_cost_per_1000_inr": 0.0,
+  "estimated_production_cost_per_1000_inr": 250.0
+}

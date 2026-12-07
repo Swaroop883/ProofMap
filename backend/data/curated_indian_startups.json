@@ -1,0 +1,1082 @@
+{
+  "demo_profile": {
+    "profile_id": "cand_demo",
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta@example.com",
+    "college": "B.Tech Computer Science, IIIT Hyderabad (2027)",
+    "role_headline": "Backend & Applied AI Undergraduate Researcher",
+    "distinctions": "Open-Source Contributor · Campus Systems Lab",
+    "hometown_answer": "Grew up in Pune; excited about developer tools, data infrastructure, and applied AI startups in India.",
+    "outside_work_answer": "Contributing to open-source Python libraries, mentoring first-year coding clubs, and building local RAG prototypes.",
+    "raw_resume_text": "Aarav Mehta | aarav.mehta@example.com | B.Tech Computer Science, IIIT Hyderabad (2027)\nEducation:\n- B.Tech in Computer Science, IIIT Hyderabad (2023-2027)\nExperience:\n- Software Engineering Intern at FinStack Labs (Summer 2025): Built FastAPI services and PostgreSQL query pipelines handling 320 QPS with 99.9% uptime.\nProjects:\n- HybridDoc RAG: Built ChromaDB + BM25 retrieval pipeline with 0.88 RAGAS faithfulness across 1,200 technical docs.\n- GuardSQL: AST-validated Text-to-SQL engine using SQLGlot and DuckDB reducing invalid query rate by 94%.\nSkills: Python, FastAPI, PostgreSQL, PyTorch, ChromaDB, SQLGlot, DuckDB, React, TypeScript, Docker",
+    "education_facts": [
+      "B.Tech in Computer Science, IIIT Hyderabad (2023-2027)"
+    ],
+    "past_companies": [
+      "FinStack Labs (Software Engineering Intern)"
+    ],
+    "skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "PyTorch",
+      "ChromaDB",
+      "SQLGlot",
+      "DuckDB",
+      "React",
+      "TypeScript",
+      "Docker"
+    ],
+    "explicit_interests": [
+      "Developer Tools",
+      "Data Infrastructure",
+      "Applied AI"
+    ],
+    "inferred_interests": [
+      "AI Agents & DevTools",
+      "Applied LLMs & Search"
+    ],
+    "spikes": [
+      {
+        "spike_id": "spk_demo_1",
+        "title": "FinStack Labs Backend Pipeline",
+        "metric": "320 QPS",
+        "detail": "Built FastAPI services and PostgreSQL query pipelines handling 320 QPS with 99.9% uptime.",
+        "keywords": [
+          "fastapi",
+          "postgresql",
+          "qps",
+          "backend",
+          "pipeline"
+        ],
+        "evidence": "Software Engineering Intern at FinStack Labs (Summer 2025): Built FastAPI services and PostgreSQL query pipelines handling 320 QPS with 99.9% uptime.",
+        "confidence": "high"
+      },
+      {
+        "spike_id": "spk_demo_2",
+        "title": "GuardSQL AST Text-to-SQL",
+        "metric": "94% reduction",
+        "detail": "AST-validated Text-to-SQL engine using SQLGlot and DuckDB reducing invalid query rate by 94%.",
+        "keywords": [
+          "sqlglot",
+          "duckdb",
+          "sql",
+          "text-to-sql",
+          "guardrails"
+        ],
+        "evidence": "GuardSQL: AST-validated Text-to-SQL engine using SQLGlot and DuckDB reducing invalid query rate by 94%.",
+        "confidence": "high"
+      }
+    ],
+    "links": []
+  },
+  "startups": [
+    {
+      "startup_id": "st_composio",
+      "name": "Composio",
+      "domain": "composio.dev",
+      "sector": "Agent Infra & DevTools",
+      "city": "Bengaluru / SF",
+      "stage": "Series A",
+      "thesis": "Agentic tool execution layer, managed authentication, and isolated sandboxes for AI agents.",
+      "tech_stack": [
+        "Python",
+        "FastAPI",
+        "Agents",
+        "Sandboxes",
+        "Tool Execution",
+        "SQL",
+        "PostgreSQL",
+        "LLM"
+      ],
+      "source_url": "https://composio.dev",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_sarvam",
+      "name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "sector": "AI & Foundation Models",
+      "city": "Bengaluru",
+      "stage": "Series B ($300M announced; $234M first close; Jun 2026)",
+      "thesis": "Sovereign Indian-language LLMs (Sarvam 105B) and multimodal vision-language models (Sarvam Vision across 22 languages).",
+      "tech_stack": [
+        "PyTorch",
+        "Deep Learning",
+        "Foundation Models",
+        "LLM",
+        "Computer Vision",
+        "RAG",
+        "Python"
+      ],
+      "source_url": "https://sarvam.ai",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_portkey",
+      "name": "Portkey.ai",
+      "domain": "portkey.ai",
+      "sector": "Agent Infra & DevTools",
+      "city": "Bengaluru",
+      "stage": "Series A ($15M; Feb 2026)",
+      "thesis": "Open-source AI Gateway, deterministic guardrails, prompt management, and LLM observability.",
+      "tech_stack": [
+        "LLM",
+        "Observability",
+        "FastAPI",
+        "Python",
+        "RAG",
+        "Agents",
+        "Security"
+      ],
+      "source_url": "https://portkey.ai",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_qure",
+      "name": "Qure.ai",
+      "domain": "qure.ai",
+      "sector": "MedTech & DeepTech",
+      "city": "Bengaluru / Mumbai",
+      "stage": "Growth (105+ Countries)",
+      "thesis": "Clinical AI medical imaging diagnostics for head CT (qER), chest CT (qCT), and X-ray (qXR).",
+      "tech_stack": [
+        "PyTorch",
+        "3D CT Medical Imaging",
+        "DINOv2",
+        "Computer Vision",
+        "Deep Learning",
+        "Python"
+      ],
+      "source_url": "https://qure.ai",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_atlan",
+      "name": "Atlan",
+      "domain": "atlan.com",
+      "sector": "Data & Observability",
+      "city": "Bengaluru / Delhi",
+      "stage": "Series C ($105M)",
+      "thesis": "Active metadata platform, data catalog, dbt lineage, and semantic context layer for enterprise AI.",
+      "tech_stack": [
+        "dbt",
+        "MotherDuck",
+        "PostgreSQL",
+        "SQLGlot",
+        "Text-to-SQL",
+        "Airflow",
+        "Python",
+        "ChromaDB"
+      ],
+      "source_url": "https://atlan.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_acceldata",
+      "name": "Acceldata",
+      "domain": "acceldata.io",
+      "sector": "Data & Observability",
+      "city": "Bengaluru",
+      "stage": "Series B/C",
+      "thesis": "Enterprise data observability, pipeline reliability, and anomaly detection at scale.",
+      "tech_stack": [
+        "Data",
+        "SQL",
+        "Airflow",
+        "dbt",
+        "MotherDuck",
+        "Python",
+        "Observability"
+      ],
+      "source_url": "https://acceldata.io",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_pixxel",
+      "name": "Pixxel",
+      "domain": "pixxel.space",
+      "sector": "MedTech & DeepTech",
+      "city": "Bengaluru",
+      "stage": "Series B ($36M Google-led)",
+      "thesis": "Constellation of hyperspectral earth-imaging satellites and AI remote-sensing analytics platform.",
+      "tech_stack": [
+        "PyTorch",
+        "Computer Vision",
+        "Deep Learning",
+        "Python",
+        "C++",
+        "Hyperspectral"
+      ],
+      "source_url": "https://pixxel.space",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_agnikul",
+      "name": "Agnikul Cosmos",
+      "domain": "agnikul.in",
+      "sector": "MedTech & DeepTech",
+      "city": "Chennai (IIT-M Research Park)",
+      "stage": "Series B",
+      "thesis": "Single-piece 3D-printed rocket engine (Agnilet) and on-demand small satellite launch vehicles.",
+      "tech_stack": [
+        "C++",
+        "Python",
+        "Reinforcement Learning",
+        "Simulation",
+        "Flight Software"
+      ],
+      "source_url": "https://agnikul.in",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_skyroot",
+      "name": "Skyroot Aerospace",
+      "domain": "skyroot.in",
+      "sector": "MedTech & DeepTech",
+      "city": "Hyderabad",
+      "stage": "Series B/C",
+      "thesis": "India's first private orbital launch vehicle company (Vikram-S) with mission-critical flight software.",
+      "tech_stack": [
+        "C++",
+        "Python",
+        "Reinforcement Learning",
+        "CI/CD",
+        "Simulation"
+      ],
+      "source_url": "https://skyroot.in",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_hasura",
+      "name": "Hasura",
+      "domain": "hasura.io",
+      "sector": "Data & Observability",
+      "city": "Bengaluru",
+      "stage": "Series C ($136M)",
+      "thesis": "Instant GraphQL and PromptQL deterministic data access over PostgreSQL and enterprise databases.",
+      "tech_stack": [
+        "PostgreSQL",
+        "SQLGlot",
+        "Text-to-SQL",
+        "FastAPI",
+        "GraphQL",
+        "Data"
+      ],
+      "source_url": "https://hasura.io",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_scrut",
+      "name": "Scrut Automation",
+      "domain": "scrut.io",
+      "sector": "Enterprise SaaS & FinTech",
+      "city": "Bengaluru",
+      "stage": "Series A/B",
+      "thesis": "Information security, cloud compliance automation, and risk monitoring for modern tech companies.",
+      "tech_stack": [
+        "Security",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "Agents",
+        "Compliance"
+      ],
+      "source_url": "https://scrut.io",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_yellow",
+      "name": "Yellow.ai",
+      "domain": "yellow.ai",
+      "sector": "AI & Foundation Models",
+      "city": "Bengaluru",
+      "stage": "Series C",
+      "thesis": "Autonomous enterprise conversational AI and multi-LLM voice/chat customer service agents.",
+      "tech_stack": [
+        "Hybrid RAG",
+        "ChromaDB",
+        "LLM",
+        "FastAPI",
+        "Python",
+        "Agents"
+      ],
+      "source_url": "https://yellow.ai",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_atomicwork",
+      "name": "Atomicwork",
+      "domain": "atomicwork.com",
+      "sector": "Agent Infra & DevTools",
+      "city": "Bengaluru",
+      "stage": "Series A ($25M)",
+      "thesis": "AI-native enterprise service management and workplace IT agents.",
+      "tech_stack": [
+        "Hybrid RAG",
+        "Agents",
+        "FastAPI",
+        "PostgreSQL",
+        "LLM",
+        "Python"
+      ],
+      "source_url": "https://atomicwork.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_rocketlane",
+      "name": "Rocketlane",
+      "domain": "rocketlane.com",
+      "sector": "Enterprise SaaS & FinTech",
+      "city": "Chennai",
+      "stage": "Series B ($45M)",
+      "thesis": "Collaborative customer onboarding and professional services automation platform.",
+      "tech_stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Data",
+        "Agents",
+        "Python"
+      ],
+      "source_url": "https://rocketlane.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_moengage",
+      "name": "MoEngage",
+      "domain": "moengage.com",
+      "sector": "Data & Observability",
+      "city": "Bengaluru",
+      "stage": "Growth",
+      "thesis": "Insights-led customer engagement and real-time OLAP behavioral cohort analytics.",
+      "tech_stack": [
+        "Data",
+        "SQL",
+        "dbt",
+        "MotherDuck",
+        "Airflow",
+        "Python"
+      ],
+      "source_url": "https://moengage.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_xflow",
+      "name": "Xflow",
+      "domain": "xflowpay.com",
+      "sector": "Enterprise SaaS & FinTech",
+      "city": "Bengaluru",
+      "stage": "Series A",
+      "thesis": "Programmable cross-border B2B payments infrastructure for Indian SaaS exporters.",
+      "tech_stack": [
+        "PostgreSQL",
+        "FastAPI",
+        "Python",
+        "Security",
+        "SQL"
+      ],
+      "source_url": "https://xflowpay.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_rattle",
+      "name": "Rattle",
+      "domain": "gorattle.com",
+      "sector": "Agent Infra & DevTools",
+      "city": "Bengaluru",
+      "stage": "Series A ($28M)",
+      "thesis": "Bi-directional revenue orchestration and automated CRM data workflows.",
+      "tech_stack": [
+        "Agents",
+        "FastAPI",
+        "PostgreSQL",
+        "SQL",
+        "Python"
+      ],
+      "source_url": "https://gorattle.com",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_pepper",
+      "name": "Pepper Content",
+      "domain": "peppercontent.io",
+      "sector": "AI & Foundation Models",
+      "city": "Mumbai / Bengaluru",
+      "stage": "Series A/B",
+      "thesis": "AI-powered content intelligence, search ranking, and enterprise marketing workflows.",
+      "tech_stack": [
+        "Hybrid RAG",
+        "LLM",
+        "ChromaDB",
+        "FastAPI",
+        "Python"
+      ],
+      "source_url": "https://peppercontent.io",
+      "origin": "curated"
+    },
+    {
+      "startup_id": "st_headout",
+      "name": "Headout",
+      "domain": "headout.com",
+      "sector": "Enterprise SaaS & FinTech",
+      "city": "Bengaluru",
+      "stage": "Series B/C",
+      "thesis": "Real-time global travel experience marketplace, review enrichment, and ranking pipelines.",
+      "tech_stack": [
+        "Data",
+        "SQL",
+        "dbt",
+        "MotherDuck",
+        "Hybrid RAG",
+        "Python"
+      ],
+      "source_url": "https://headout.com",
+      "origin": "curated"
+    }
+  ],
+  "founders": [
+    {
+      "founder_id": "f_karan_composio",
+      "startup_id": "st_composio",
+      "name": "Karan Vaidya",
+      "role": "Co-Founder & CTO",
+      "role_category": "CTO",
+      "pedigree": "IIT Bombay ('13–'17) · Ex-Google & Rubrik",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Architecting Composio's just-in-time tool discovery and isolated agent sandboxes after researching database query optimization at IIT Bombay.",
+      "why_work_here": "Building foundational tool-execution and sandbox infrastructure for AI agents.",
+      "experience": [
+        "Co-Founder & CTO at Composio (2023–Present)",
+        "Software Engineer at Rubrik & Google",
+        "B.Tech CS at IIT Bombay (2013–2017)"
+      ],
+      "inferred_email": "karan@composio.dev",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_soham_composio",
+      "startup_id": "st_composio",
+      "name": "Soham Ganatra",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "IIT Bombay Alum · Physics Olympiad Teammate",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Scaling Composio's managed auth and middleware layer that reduces compound AI agent integration time by 95%.",
+      "why_work_here": "Building foundational tool-execution and sandbox infrastructure for AI agents.",
+      "experience": [
+        "Co-Founder & CEO at Composio (2023–Present)",
+        "B.Tech at IIT Bombay"
+      ],
+      "inferred_email": "soham@composio.dev",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_pratyush_sarvam",
+      "startup_id": "st_sarvam",
+      "name": "Dr. Pratyush Kumar",
+      "role": "Co-Founder",
+      "role_category": "CTO",
+      "pedigree": "Former IIT Madras Faculty & AI4Bharat Co-Founder",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Leading Sarvam 30B/105B open-weight models and Sarvam Vision (document VLM across 22 Indian languages) under the IndiaAI Mission.",
+      "why_work_here": "Developing sovereign Indian-language LLMs and multimodal vision-language models.",
+      "experience": [
+        "Co-Founder at Sarvam AI (Aug 2023–Present)",
+        "Co-Founder at AI4Bharat & Faculty at IIT Madras"
+      ],
+      "inferred_email": "pratyush@sarvam.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_vivek_sarvam",
+      "startup_id": "st_sarvam",
+      "name": "Dr. Vivek Raghavan",
+      "role": "Co-Founder",
+      "role_category": "CEO",
+      "pedigree": "TIME100 AI 2026 · Aadhaar DPI Architect & AI4Bharat",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building India's sovereign full-stack AI platform after spending a decade architecting Aadhaar's population-scale biometric stack.",
+      "why_work_here": "Developing sovereign Indian-language LLMs and multimodal vision-language models.",
+      "experience": [
+        "Co-Founder at Sarvam AI (2023–Present)",
+        "Aadhaar / EkStep DPI Architect"
+      ],
+      "inferred_email": "vivek@sarvam.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_ayush_portkey",
+      "startup_id": "st_portkey",
+      "name": "Ayush Garg",
+      "role": "Co-Founder & CTO",
+      "role_category": "CTO",
+      "pedigree": "Open-Source AI Gateway & Guardrails Architect",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Engineering Portkey's open-source AI Gateway, deterministic output guardrails, and sub-millisecond multi-LLM routing layer.",
+      "why_work_here": "Shipping open-source AI gateway, guardrails, and LLM observability at scale.",
+      "experience": [
+        "Co-Founder & CTO at Portkey.ai (2023–Present)"
+      ],
+      "inferred_email": "ayush@portkey.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_rohit_portkey",
+      "startup_id": "st_portkey",
+      "name": "Rohit Agarwal",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Second-Time Founder · Lightspeed Limitless Builder",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Scaling Portkey's LLM observability and control plane with a lean 19-person engineering team following their Feb 2026 Series A.",
+      "why_work_here": "Shipping open-source AI gateway, guardrails, and LLM observability at scale.",
+      "experience": [
+        "Co-Founder & CEO at Portkey.ai (2023–Present)"
+      ],
+      "inferred_email": "rohit@portkey.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_prashant_qure",
+      "startup_id": "st_qure",
+      "name": "Prashant Warier",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Clinical Radiology AI Pioneer (105+ Countries)",
+      "email_pattern": "first.last@domain",
+      "founder_hook": "Deploying clinical head CT (qER), chest CT (qCT), and X-ray (qXR) deep-learning models for stroke, TB, and oncology diagnostics.",
+      "why_work_here": "Deploying clinical deep-learning radiology models across 105+ countries.",
+      "experience": [
+        "Co-Founder & CEO at Qure.ai"
+      ],
+      "inferred_email": "prashant.warier@qure.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (first.last@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_varun_atlan",
+      "startup_id": "st_atlan",
+      "name": "Varun Banka",
+      "role": "Co-Founder",
+      "role_category": "CTO",
+      "pedigree": "Hurun Global Gazelle · Active Metadata & Lineage Architect",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building Atlan's active metadata catalog, dbt lineage graph, and semantic context layer for enterprise AI agents.",
+      "why_work_here": "Building active metadata catalogs, lineage graphs, and semantic context layers.",
+      "experience": [
+        "Co-Founder at Atlan (2019–Present)"
+      ],
+      "inferred_email": "varun@atlan.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_prukalpa_atlan",
+      "startup_id": "st_atlan",
+      "name": "Prukalpa Sankar",
+      "role": "Co-Founder",
+      "role_category": "CEO",
+      "pedigree": "Co-Founder of Atlan & SocialCops",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Leading Atlan's transformation into the metadata control plane for enterprise AI across 400+ global data organizations.",
+      "why_work_here": "Building active metadata catalogs, lineage graphs, and semantic context layers.",
+      "experience": [
+        "Co-Founder at Atlan (2019–Present)"
+      ],
+      "inferred_email": "prukalpa@atlan.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_rohit_acceldata",
+      "startup_id": "st_acceldata",
+      "name": "Rohit Choudhary",
+      "role": "Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Enterprise Data Observability Pioneer",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building multi-layer data observability to eliminate fan-trap aggregation errors, schema drift, and compute bottlenecks.",
+      "why_work_here": "Engineering enterprise data observability and pipeline reliability systems.",
+      "experience": [
+        "Founder & CEO at Acceldata"
+      ],
+      "inferred_email": "rohit@acceldata.io",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_kshitij_pixxel",
+      "startup_id": "st_pixxel",
+      "name": "Kshitij Khandelwal",
+      "role": "Co-Founder & CTO",
+      "role_category": "CTO",
+      "pedigree": "BITS Pilani Alum · Hyperspectral Satellite CTO",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Leading hyperspectral orbital payload telemetry and AI remote-sensing computer vision pipelines across 3D spectral cubes.",
+      "why_work_here": "Combining hyperspectral satellite imagery with deep-learning remote sensing.",
+      "experience": [
+        "Co-Founder & CTO at Pixxel (2019–Present)"
+      ],
+      "inferred_email": "kshitij@pixxel.space",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_awais_pixxel",
+      "startup_id": "st_pixxel",
+      "name": "Awais Ahmed",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "BITS Pilani Alum · Built 'Anand' & 'Shakuntala' Satellites",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building an 'MRI for the Earth' through Pixxel's constellation of hyperspectral earth-imaging satellites and AI analytics platform.",
+      "why_work_here": "Combining hyperspectral satellite imagery with deep-learning remote sensing.",
+      "experience": [
+        "Co-Founder & CEO at Pixxel (2019–Present)"
+      ],
+      "inferred_email": "awais@pixxel.space",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_srinath_agnikul",
+      "startup_id": "st_agnikul",
+      "name": "Srinath Ravichandran",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "IIT Madras Incubated · World's First 3D-Printed Rocket Engine",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Built and test-fired Agnilet at IIT Madras National Centre for Combustion Research with Prof. Satya Chakravarty.",
+      "why_work_here": "Developing 3D-printed rocket propulsion and flight-software systems.",
+      "experience": [
+        "Co-Founder & CEO at Agnikul Cosmos (2017–Present)"
+      ],
+      "inferred_email": "srinath@agnikul.in",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_pawan_skyroot",
+      "startup_id": "st_skyroot",
+      "name": "Pawan Kumar Chandana",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Former ISRO Scientist & IIT Kharagpur Alum",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Launched Vikram-S, India's first privately developed rocket, and leads mission-critical C++ flight simulation and testing.",
+      "why_work_here": "Building private orbital launch vehicles and mission-critical flight software.",
+      "experience": [
+        "Co-Founder & CEO at Skyroot Aerospace (2018–Present)"
+      ],
+      "inferred_email": "pawan@skyroot.in",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_rajoshi_hasura",
+      "startup_id": "st_hasura",
+      "name": "Rajoshi Ghosh",
+      "role": "Co-Founder & COO",
+      "role_category": "COO",
+      "pedigree": "Co-Founder of Hasura · PromptQL & GraphQL Engine",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Scaling Hasura and PromptQL to give enterprise AI agents deterministic, guarded query access over PostgreSQL.",
+      "why_work_here": "Providing instant GraphQL and deterministic PromptQL access over enterprise databases.",
+      "experience": [
+        "Co-Founder & COO at Hasura (2017–Present)"
+      ],
+      "inferred_email": "rajoshi@hasura.io",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_aayush_scrut",
+      "startup_id": "st_scrut",
+      "name": "Aayush Ghosh Choudhury",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Cloud Security & GRC Automation Leader",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Automating infosec compliance, cloud risk verification, and security posture monitoring across 1,000+ enterprises.",
+      "why_work_here": "Automating cloud security, compliance, and risk monitoring for tech teams.",
+      "experience": [
+        "Co-Founder & CEO at Scrut Automation"
+      ],
+      "inferred_email": "aayush@scrut.io",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_raghu_yellow",
+      "startup_id": "st_yellow",
+      "name": "Raghu Ravinutala",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "NIT Warangal Alum · Enterprise Conversational AI",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Scaling multi-LLM enterprise voice and chat agents with high-faithfulness RAG retrieval across 1,100+ enterprises.",
+      "why_work_here": "Building multi-LLM conversational and voice AI agents for global enterprises.",
+      "experience": [
+        "Co-Founder & CEO at Yellow.ai"
+      ],
+      "inferred_email": "raghu@yellow.ai",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_vijay_atomicwork",
+      "startup_id": "st_atomicwork",
+      "name": "Vijay Rayapati",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Second-Time Founder (Minjar acquired by Nutanix)",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building Atom—an enterprise IT service management AI agent powered by hybrid knowledge retrieval and workflow actions.",
+      "why_work_here": "Developing AI-native enterprise service management and retrieval agents.",
+      "experience": [
+        "Co-Founder & CEO at Atomicwork"
+      ],
+      "inferred_email": "vijay@atomicwork.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_srikrishnan_rocketlane",
+      "startup_id": "st_rocketlane",
+      "name": "Srikrishnan Ganesan",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Second-Time Founder (Freshchat acquired by Freshworks)",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building AI-driven customer onboarding and project delivery intelligence in Chennai.",
+      "why_work_here": "Shipping collaborative customer onboarding and workflow automation software.",
+      "experience": [
+        "Co-Founder & CEO at Rocketlane"
+      ],
+      "inferred_email": "sri@rocketlane.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_raviteja_moengage",
+      "startup_id": "st_moengage",
+      "name": "Raviteja Dodda",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "IIT Kharagpur Alum · High-Throughput Behavioral Analytics",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Processing billions of customer events into real-time OLAP segmentation cubes.",
+      "why_work_here": "Operating real-time behavioral analytics and customer engagement pipelines.",
+      "experience": [
+        "Co-Founder & CEO at MoEngage"
+      ],
+      "inferred_email": "raviteja@moengage.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_anand_xflow",
+      "startup_id": "st_xflow",
+      "name": "Anand Balaji",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Ex-Stripe India Head · Cross-Border Payments Infra",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Building programmable cross-border B2B payment and treasury rails for Indian SaaS exporters.",
+      "why_work_here": "Building programmable cross-border B2B payment infrastructure.",
+      "experience": [
+        "Co-Founder & CEO at Xflow"
+      ],
+      "inferred_email": "anand@xflowpay.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_sahil_rattle",
+      "startup_id": "st_rattle",
+      "name": "Sahil Aggarwal",
+      "role": "Co-Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "Revenue Orchestration & Bi-Directional CRM Workflows",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Automating revenue data pipelines and bi-directional Slack/CRM agent workflows.",
+      "why_work_here": "Automating revenue data orchestration and CRM workflows.",
+      "experience": [
+        "Co-Founder & CEO at Rattle"
+      ],
+      "inferred_email": "sahil@gorattle.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_anirudh_pepper",
+      "startup_id": "st_pepper",
+      "name": "Anirudh Singla",
+      "role": "Founder & CEO",
+      "role_category": "CEO",
+      "pedigree": "BITS Pilani Dorm-Room Founder · AI Content & Search Engine",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Built Pepper Content from his college dorm into an enterprise GenAI search and content intelligence platform.",
+      "why_work_here": "Developing GenAI content intelligence and enterprise search workflows.",
+      "experience": [
+        "Founder & CEO at Pepper Content"
+      ],
+      "inferred_email": "anirudh@peppercontent.io",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    },
+    {
+      "founder_id": "f_suren_headout",
+      "startup_id": "st_headout",
+      "name": "Suren Sultania",
+      "role": "Co-Founder & COO",
+      "role_category": "COO",
+      "pedigree": "IIT Roorkee Alum · Global E-Commerce & Review Analytics",
+      "email_pattern": "firstname@domain",
+      "founder_hook": "Scaling global real-time inventory, review enrichment, and recommendation ranking across 100+ cities.",
+      "why_work_here": "Scaling real-time inventory, review enrichment, and recommendation ranking.",
+      "experience": [
+        "Co-Founder & COO at Headout"
+      ],
+      "inferred_email": "suren@headout.com",
+      "public_email": "",
+      "email_status": "pattern_inferred",
+      "email_source": "Pattern inferred (firstname@domain) — unverified",
+      "email_confidence": 0.55,
+      "origin": "curated"
+    }
+  ],
+  "evidence_sources": [
+    {
+      "evidence_id": "ev_01",
+      "founder_id": "f_karan_composio",
+      "startup_id": "st_composio",
+      "source_type": "Technical Profile & Wiki",
+      "source_title": "Latent Space & AI Engineer Speaker Profile — Karan Vaidya",
+      "source_url": "https://latent.space/wiki/karan-vaidya/",
+      "verified_claim": "Studied at IIT Bombay (2013–2017) with research on DB query optimization; worked at Google & Rubrik; building Composio's just-in-time tool discovery & agent sandboxes.",
+      "verification_method": "OSINT + GitHub Commit .patch Header",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_02",
+      "founder_id": "f_soham_composio",
+      "startup_id": "st_composio",
+      "source_type": "Press Feature",
+      "source_title": "Forbes India AI Special — Soham Ganatra & Karan Vaidya's Composio",
+      "source_url": "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1",
+      "verified_claim": "IIT Bombay graduates & 2013 Physics Olympiad teammates; cutting developer integration effort by 95%.",
+      "verification_method": "Public Editorial Verification",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_03",
+      "founder_id": "f_pratyush_sarvam",
+      "startup_id": "st_sarvam",
+      "source_type": "Official About & Wikipedia",
+      "source_title": "Sarvam AI — Dr. Vivek Raghavan & Dr. Pratyush Kumar",
+      "source_url": "https://www.sarvam.ai/about-us",
+      "verified_claim": "Co-founded Sarvam AI in Aug 2023 after leading AI4Bharat at IIT Madras; shipped Sarvam 105B and Sarvam Vision across 22 Indian languages.",
+      "verification_method": "ArXiv Author Block + Official Site",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_04",
+      "founder_id": "f_vivek_sarvam",
+      "startup_id": "st_sarvam",
+      "source_type": "TIME100 AI 2026",
+      "source_title": "TIME100 Most Influential People in AI 2026 — Vivek Raghavan",
+      "source_url": "https://time.com/collection/time100-ai/2026/vivek-raghavan/",
+      "verified_claim": "Spent 10+ years building Aadhaar DPI before co-founding AI4Bharat and Sarvam AI ($41M Seed + Series A).",
+      "verification_method": "TIME100 Profile Verification",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_05",
+      "founder_id": "f_ayush_portkey",
+      "startup_id": "st_portkey",
+      "source_type": "Venture & Tracxn Profile",
+      "source_title": "Portkey.ai — Lightspeed India & Tracxn 2026 Profile",
+      "source_url": "https://lsip.com/company/portkey/",
+      "verified_claim": "Co-founded by Rohit Agarwal (CEO) and Ayush Garg (CTO); raised $18.1M across 4 rounds including Feb 2026 Series A.",
+      "verification_method": "GitHub Open-Source Repo + Lightspeed Portfolio",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_06",
+      "founder_id": "f_rohit_portkey",
+      "startup_id": "st_portkey",
+      "source_type": "Operator Directory",
+      "source_title": "Limitless Builders by Lightspeed — Rohit Agarwal",
+      "source_url": "https://www.limitless.builders/all-author",
+      "verified_claim": "Co-Founder & CEO of Portkey.ai building enterprise LLM observability and prompt management.",
+      "verification_method": "Lightspeed Author Directory",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_07",
+      "founder_id": "f_prashant_qure",
+      "startup_id": "st_qure",
+      "source_type": "B2B Funded Tracker",
+      "source_title": "The Builders Club & Hurun Index — Qure.ai (Prashant Warier)",
+      "source_url": "https://thebuildersclub.me/b2bfunded/",
+      "verified_claim": "AI medical imaging software (qXR chest X-ray, qER head CT, qCT) deployed across 105+ countries.",
+      "verification_method": "Clinical & B2B Tracker Verification",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_08",
+      "founder_id": "f_varun_atlan",
+      "startup_id": "st_atlan",
+      "source_type": "B2B Funded Tracker",
+      "source_title": "Atlan — Prukalpa Sankar & Varun Banka ($105M Series C)",
+      "source_url": "https://thebuildersclub.me/b2bfunded/",
+      "verified_claim": "Active metadata platform and context layer for enterprise AI serving 300–400+ enterprises.",
+      "verification_method": "Hurun Index & Builders Club",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_09",
+      "founder_id": "f_prukalpa_atlan",
+      "startup_id": "st_atlan",
+      "source_type": "Global Gazelles Index",
+      "source_title": "Hurun Future Unicorns — Atlan",
+      "source_url": "https://www.hurun.net/en-us/info/detail?num=GCIFXN4SLF2V",
+      "verified_claim": "Co-founded Atlan with Varun Banka after building SocialCops.",
+      "verification_method": "Hurun Global Index",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_10",
+      "founder_id": "f_kshitij_pixxel",
+      "startup_id": "st_pixxel",
+      "source_type": "SpaceTech Career Guide",
+      "source_title": "Frontlines Media 2026 Space Startup Guide — Pixxel",
+      "source_url": "https://www.frontlinesmedia.in/private-space-startup-jobs-india/",
+      "verified_claim": "Founded in 2019 by BITS Pilani alumni Awais Ahmed and Kshitij Khandelwal; hiring ML & remote-sensing engineers for hyperspectral satellite analytics.",
+      "verification_method": "SpaceTech Directory + Google Series B Release",
+      "publication_date": "2025/2026",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_sarvam_series_b_2026",
+      "founder_id": "f_pratyush_sarvam",
+      "startup_id": "st_sarvam",
+      "source_type": "Official Funding Announcement",
+      "source_title": "Sarvam announces $300M Series B; $234M first close",
+      "source_url": "https://www.sarvam.ai/announcing-series-b",
+      "verified_claim": "On June 15, 2026, Sarvam announced a $300 million Series B, with $234 million in the first close.",
+      "verification_method": "Official Sarvam announcement",
+      "publication_date": "2026-06-15",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    },
+    {
+      "evidence_id": "ev_portkey_series_a_2026",
+      "founder_id": "f_rohit_portkey",
+      "startup_id": "st_portkey",
+      "source_type": "Official Funding Announcement",
+      "source_title": "Portkey announces $15M Series A",
+      "source_url": "https://portkey.ai/blog/series-a-funding/",
+      "verified_claim": "On February 19, 2026, Portkey announced a $15 million Series A led by Elevation Capital, with participation from Lightspeed.",
+      "verification_method": "Official Portkey company blog",
+      "publication_date": "2026-02-19",
+      "date_checked": "2026-12-07",
+      "origin": "curated"
+    }
+  ]
+}

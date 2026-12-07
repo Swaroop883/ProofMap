@@ -1,0 +1,66 @@
+{
+  "skill_aliases": {
+    "ml": "machine learning",
+    "ai": "artificial intelligence",
+    "dl": "deep learning",
+    "cv": "computer vision",
+    "nlp": "natural language processing",
+    "llm": "large language model",
+    "llms": "large language model",
+    "rag": "retrieval augmented generation",
+    "k8s": "kubernetes",
+    "js": "javascript",
+    "ts": "typescript",
+    "py": "python",
+    "cpp": "c++",
+    "postgres": "postgresql",
+    "pg": "postgresql",
+    "sql": "sql",
+    "gql": "graphql",
+    "rl": "reinforcement learning",
+    "ct": "medical imaging",
+    "mri": "medical imaging",
+    "dicom": "medical imaging",
+    "genai": "generative ai",
+    "devops": "ci/cd",
+    "cicd": "ci/cd"
+  },
+  "skill_catalog": [
+    "Python", "PyTorch", "TensorFlow", "FastAPI", "Django", "Flask",
+    "TypeScript", "JavaScript", "React", "Next.js", "Node.js",
+    "C++", "Rust", "Go", "Java", "SQL", "PostgreSQL", "DuckDB", "MotherDuck",
+    "dbt", "Airflow", "Spark", "Kafka", "SQLGlot", "GraphQL",
+    "ChromaDB", "FAISS", "Hybrid RAG", "Text-to-SQL", "LLM", "Agents",
+    "Sandboxes", "Observability", "Evaluation", "Reinforcement Learning",
+    "Computer Vision", "DINOv2", "3D CT Medical Imaging", "Hyperspectral",
+    "Docker", "Kubernetes", "CI/CD", "Security", "Compliance", "AWS", "GCP"
+  ],
+  "domain_clusters": {
+    "agent_infra": ["agents", "agentic", "sandbox", "sandboxes", "tool execution", "observability", "llm", "prompt", "gateway", "guardrails"],
+    "rag_nlp": ["rag", "retrieval", "chromadb", "faiss", "bm25", "reranking", "nlp", "text-to-sql", "embeddings", "llm"],
+    "data_engineering": ["dbt", "motherduck", "duckdb", "postgresql", "sql", "sqlglot", "airflow", "olap", "lineage", "metadata", "etl", "warehouse"],
+    "vision_deeptech": ["pytorch", "computer vision", "dinov2", "ct", "medical", "imaging", "segmentation", "unet", "hyperspectral", "satellite"],
+    "systems_security": ["c++", "rust", "go", "security", "xss", "compliance", "ci/cd", "testing", "reinforcement learning", "simulation"],
+    "fintech_saas": ["payments", "api", "fastapi", "postgresql", "ledger", "saas", "workflow", "crm", "onboarding"]
+  },
+  "indian_ecosystem_bridges": [
+    { "key": "iit", "tokens": ["iit", "indian institute of technology"], "label": "Shared IIT alumni network" },
+    { "key": "bits", "tokens": ["bits", "pilani"], "label": "Shared BITS Pilani network" },
+    { "key": "nit", "tokens": ["nit", "national institute of technology"], "label": "Shared NIT engineering background" },
+    { "key": "iiit", "tokens": ["iiit"], "label": "Shared IIIT research background" },
+    { "key": "opensource", "tokens": ["gssoc", "gsoc", "open source", "open-source", "github"], "label": "Open-source builder DNA" },
+    { "key": "research", "tokens": ["research", "lab", "paper", "arxiv", "publication", "mmvl"], "label": "Applied research background" }
+  ],
+  "email_patterns": [
+    "{first}@{domain}",
+    "{first}.{last}@{domain}",
+    "{f}{last}@{domain}",
+    "{first}_{last}@{domain}",
+    "{first}{l}@{domain}"
+  ],
+  "interest_keywords": [
+    "AI Agents", "Developer Tools", "Data Infrastructure", "Foundation Models",
+    "Medical AI", "Computer Vision", "DeepTech & Space", "FinTech Infrastructure",
+    "Open Source", "Security & Compliance", "B2B SaaS", "Reinforcement Learning"
+  ]
+}
