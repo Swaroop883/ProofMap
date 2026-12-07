@@ -12,7 +12,6 @@ export default function Header({
   onChangeTab,
   matchCount,
   trackerCount,
-  isOffline,
 }) {
   return (
     <header className="sticky top-0 z-30 bg-[#FAF9F6]/90 backdrop-blur border-b border-stone-200">
@@ -60,15 +59,9 @@ export default function Header({
         </nav>
 
         <div className="flex items-center gap-2">
-          {isOffline ? (
-            <span className="text-[11px] px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">
-              Offline Preview Mode
-            </span>
-          ) : (
-            <span className="hidden md:inline-block text-[11px] text-stone-500">
-              Self-test safe mode
-            </span>
-          )}
+          <span className="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 font-medium">
+            Self-test safe mode
+          </span>
         </div>
       </div>
     </header>

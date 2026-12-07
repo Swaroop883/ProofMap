@@ -1,8 +1,24 @@
 """Unit tests for CV parsing, fact extraction, spike mining, and CSV import."""
 
+from contextlib import contextmanager
 import io
 import zipfile
-import pytest
+
+try:
+    import pytest
+except ImportError:  # pragma: no cover
+
+    class _PytestFallback:
+        @staticmethod
+        @contextmanager
+        def raises(exc_type):
+            try:
+                yield
+            except exc_type:
+                return
+            raise AssertionError(f"Expected {exc_type} to be raised")
+
+    pytest = _PytestFallback()
 
 from core.ingestion import (
     ResumeValidationError,

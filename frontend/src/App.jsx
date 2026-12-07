@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { api } from "./api/client";
-import {
-  buildPreviewEmailLocally,
-  rankLocallyOffline,
-} from "./data/fallbackEngine";
 import Header from "./components/Header";
 import BackgroundStep from "./components/BackgroundStep";
 import PeopleDirectory from "./components/PeopleDirectory";
@@ -21,7 +17,6 @@ export default function App() {
   const [reviewPersonId, setReviewPersonId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [isOffline, setIsOffline] = useState(false);
   const [toast, setToast] = useState("");
 
   const showToast = (msg) => {
@@ -29,14 +24,13 @@ export default function App() {
     setTimeout(() => setToast(""), 3500);
   };
 
-  const loadFromBackend = async () => {
+  const loadWorkspaceData = async () => {
     try {
       const [profRes, matchRes, trackRes] = await Promise.all([
         api.getProfile(),
         api.getMatches(),
         api.getTracker(),
       ]);
-      setIsOffline(false);
       setProfile(profRes.profile);
       setHasProfile(Boolean(profRes.profile));
       const list = matchRes.matches || [];
@@ -45,30 +39,32 @@ export default function App() {
       if (list.length > 0 && !reviewPersonId) {
         setReviewPersonId(list[0].founder_id);
       }
-    } catch {
-      // Honest read-only offline fallback (no fake send or fake persistence)
-      setIsOffline(true);
-      const localMatches = rankLocallyOffline(profile || {});
-      setMatches(localMatches);
-      if (localMatches.length > 0 && !reviewPersonId) {
-        setReviewPersonId(localMatches[0].founder_id);
-      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadFromBackend();
+    loadWorkspaceData();
   }, []);
+
+  // If the backend was still starting up on initial mount, automatically sync once it comes online
+  useEffect(() => {
+    if (api.isBackendConnected()) return undefined;
+    const interval = setInterval(async () => {
+      await api.health();
+      if (api.isBackendConnected()) {
+        clearInterval(interval);
+        await loadWorkspaceData();
+      }
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [loading]);
 
   const selectedReviewPerson =
     matches.find((m) => m.founder_id === reviewPersonId) || matches[0] || null;
 
   const handleUploadCv = async (file) => {
-    if (isOffline) {
-      throw new Error("Python backend is offline. Start FastAPI to upload and parse CV files.");
-    }
     const res = await api.uploadCv(file);
     showToast(`Parsed ${file.name}`);
     return res;
@@ -122,22 +118,14 @@ export default function App() {
   };
 
   const handleDraftEmail = async (founderId, step, signal) => {
-    if (isOffline) {
-      const person = matches.find((m) => m.founder_id === founderId) || matches[0];
-      return buildPreviewEmailLocally(profile || {}, person, step);
-    }
     return api.draftEmail(founderId, step, signal);
   };
 
   const handleValidateEmail = async (founderId, subject, body, signal) => {
-    if (isOffline) return null;
     return api.validateEmail(founderId, subject, body, signal);
   };
 
   const handleSendTest = async (payload) => {
-    if (isOffline) {
-      throw new Error("Offline mode: connect the Python backend to save previews or send test emails.");
-    }
     const res = await api.sendTestEmail(payload);
     const trackRes = await api.getTracker();
     setTrackerItems(trackRes.items || []);
@@ -172,14 +160,7 @@ export default function App() {
         onChangeTab={setActiveTab}
         matchCount={matches.length}
         trackerCount={trackerItems.length}
-        isOffline={isOffline}
       />
-
-      {isOffline && (
-        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs text-amber-900">
-          Backend API is unreachable. Showing read-only sample preview — start FastAPI on port 8000 for CV upload, matching, and test dispatch.
-        </div>
-      )}
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         {activeTab === "background" && (
@@ -191,7 +172,6 @@ export default function App() {
             onLoadDemo={handleLoadDemo}
             onNext={() => setActiveTab("people")}
             saving={saving}
-            isOffline={isOffline}
           />
         )}
 
@@ -202,7 +182,6 @@ export default function App() {
             onSelectPerson={(person) => setDrawerPerson(person)}
             onAddStartup={handleAddStartup}
             onImportCsv={handleImportCsv}
-            isOffline={isOffline}
           />
         )}
 
@@ -215,7 +194,6 @@ export default function App() {
             onDraftEmail={handleDraftEmail}
             onValidateEmail={handleValidateEmail}
             onSendTest={handleSendTest}
-            isOffline={isOffline}
           />
         )}
 
@@ -228,7 +206,6 @@ export default function App() {
               setActiveTab("review");
             }}
             onGoToPeople={() => setActiveTab("people")}
-            isOffline={isOffline}
           />
         )}
       </main>
@@ -242,7 +219,6 @@ export default function App() {
           setActiveTab("review");
         }}
         onCheckDns={(founderId) => api.getPersonDetail(founderId, true)}
-        isOffline={isOffline}
       />
 
       {toast && (

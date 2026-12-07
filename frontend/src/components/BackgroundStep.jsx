@@ -27,7 +27,6 @@ export default function BackgroundStep({
   onLoadDemo,
   onNext,
   saving,
-  isOffline,
 }) {
   const [form, setForm] = useState(() => emptyForm(profile));
   const [showResumeText, setShowResumeText] = useState(false);
@@ -77,10 +76,14 @@ export default function BackgroundStep({
 
   const handleDemo = async () => {
     setErrorMsg("");
-    const demo = await onLoadDemo();
-    if (demo) {
-      setForm(emptyForm(demo));
-      setUploadedFileName("Sanitised Demo Profile");
+    try {
+      const demo = await onLoadDemo();
+      if (demo) {
+        setForm(emptyForm(demo));
+        setUploadedFileName("Sanitised Demo Profile");
+      }
+    } catch (err) {
+      setErrorMsg(err.message || "Could not load demo profile.");
     }
   };
 
@@ -131,8 +134,43 @@ export default function BackgroundStep({
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
+
+    const payload = { ...form };
+    if (newSkill.trim() && !payload.skills.includes(newSkill.trim())) {
+      payload.skills = [...payload.skills, newSkill.trim()];
+      setNewSkill("");
+    }
+    if (newCompany.trim() && !payload.past_companies.includes(newCompany.trim())) {
+      payload.past_companies = [...payload.past_companies, newCompany.trim()];
+      setNewCompany("");
+    }
+    if (newInterest.trim() && !payload.explicit_interests.includes(newInterest.trim())) {
+      payload.explicit_interests = [...payload.explicit_interests, newInterest.trim()];
+      setNewInterest("");
+    }
+    if (newSpikeTitle.trim() && newSpikeMetric.trim()) {
+      payload.spikes = [
+        ...payload.spikes,
+        {
+          spike_id: `spk_manual_${Date.now()}`,
+          title: newSpikeTitle.trim(),
+          metric: newSpikeMetric.trim(),
+          detail: newSpikeDetail.trim() || `${newSpikeTitle.trim()} (${newSpikeMetric.trim()})`,
+          keywords: newSpikeTitle
+            .toLowerCase()
+            .split(/\W+/)
+            .filter((w) => w.length >= 2),
+          evidence: "Manually added by candidate",
+          confidence: "user_provided",
+        },
+      ];
+      setNewSpikeTitle("");
+      setNewSpikeMetric("");
+      setNewSpikeDetail("");
+    }
+
     try {
-      const saved = await onSaveProfile(form);
+      const saved = await onSaveProfile(payload);
       if (saved) {
         setForm(emptyForm(saved));
         onNext();
@@ -157,16 +195,14 @@ export default function BackgroundStep({
           </p>
         </div>
 
-        {!isOffline && (
-          <button
-            type="button"
-            onClick={handleDemo}
-            className="px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 inline-flex items-center gap-1.5"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            <span>Load Demo Profile</span>
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={handleDemo}
+          className="px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 inline-flex items-center gap-1.5"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <span>Load Demo Profile</span>
+        </button>
       </div>
 
       {errorMsg && (
@@ -377,18 +413,25 @@ export default function BackgroundStep({
                   </button>
                 </span>
               ))}
-              <input
-                value={newCompany}
-                onChange={(e) => setNewCompany(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addCompany();
-                  }
-                }}
-                placeholder="+ Add company"
-                className="px-2 py-0.5 text-xs rounded-full border border-stone-200 bg-white w-32"
-              />
+              <div className="inline-flex items-center gap-1">
+                <input
+                  value={newCompany}
+                  onChange={(e) => setNewCompany(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addCompany();
+                    }
+                  }}
+                  placeholder="+ Add company"
+                  className="px-2 py-0.5 text-xs rounded-full border border-stone-200 bg-white w-32"
+                />
+                {newCompany.trim() && (
+                  <button type="button" onClick={addCompany} className="text-xs text-stone-700">
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -439,18 +482,25 @@ export default function BackgroundStep({
                   </button>
                 </span>
               ))}
-              <input
-                value={newInterest}
-                onChange={(e) => setNewInterest(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addInterest();
-                  }
-                }}
-                placeholder="+ Add interest"
-                className="px-2 py-0.5 text-xs rounded-full border border-stone-200 bg-white w-28"
-              />
+              <div className="inline-flex items-center gap-1">
+                <input
+                  value={newInterest}
+                  onChange={(e) => setNewInterest(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      addInterest();
+                    }
+                  }}
+                  placeholder="+ Add interest"
+                  className="px-2 py-0.5 text-xs rounded-full border border-stone-200 bg-white w-28"
+                />
+                {newInterest.trim() && (
+                  <button type="button" onClick={addInterest} className="text-xs text-stone-700">
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -529,7 +579,7 @@ export default function BackgroundStep({
         <div className="flex justify-end pt-2">
           <button
             type="submit"
-            disabled={saving || isOffline}
+            disabled={saving}
             className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors disabled:opacity-50"
           >
             <span>{saving ? "Saving & ranking..." : "Save & find people"}</span>

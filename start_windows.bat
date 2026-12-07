@@ -8,9 +8,20 @@ echo ================================================================
 echo   ProofMap - local development launcher
 echo ================================================================
 
+echo Checking for any stale process occupying port 8000...
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":8000 " ^| findstr "LISTENING"') do (
+    echo Stopping previous process on port 8000 (PID %%a)...
+    taskkill /F /PID %%a >nul 2>nul
+)
+
 if not exist "%BACKEND%\.venv\Scripts\python.exe" (
     echo Creating backend virtual environment...
-    py -3 -m venv "%BACKEND%\.venv"
+    where py >nul 2>nul
+    if %errorlevel% equ 0 (
+        py -3 -m venv "%BACKEND%\.venv"
+    ) else (
+        python -m venv "%BACKEND%\.venv"
+    )
     if errorlevel 1 goto :error
 )
 
@@ -28,16 +39,19 @@ if errorlevel 1 (
 )
 popd
 
-if not exist "%FRONTEND%\package-lock.json" (
-    echo Missing frontend\package-lock.json. Cannot run npm ci.
-    goto :error
+start "ProofMap API" /D "%BACKEND%" cmd /k ""%BACKEND%\.venv\Scripts\python.exe" -m uvicorn main:app --reload --host 127.0.0.1 --port 8000"
+
+echo Waiting for ProofMap API on http://127.0.0.1:8000/api/health ...
+"%BACKEND%\.venv\Scripts\python.exe" -c "import time, urllib.request; [time.sleep(0.4) for _ in range(30) if not (lambda: (urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=1), True)[1])() if True]" >nul 2>nul
+
+if not exist "%FRONTEND%\node_modules" (
+    start "ProofMap UI" /D "%FRONTEND%" cmd /k "npm ci || npm install && npm run dev"
+) else (
+    start "ProofMap UI" /D "%FRONTEND%" cmd /k "npm run dev"
 )
 
-start "ProofMap API" cmd /k "cd /d ""%BACKEND%"" && call .venv\Scripts\activate.bat && python -m uvicorn main:app --reload --port 8000"
-start "ProofMap UI" cmd /k "cd /d ""%FRONTEND%"" && npm ci && npm run dev"
-
 echo.
-echo Backend: http://localhost:8000/api/health
+echo Backend: http://127.0.0.1:8000/api/health
 echo Frontend: http://localhost:5173
 echo Close the two opened terminal windows to stop both servers.
 pause

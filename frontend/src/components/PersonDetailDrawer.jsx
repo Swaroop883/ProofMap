@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, ArrowRight, ExternalLink, Sparkles, AlertCircle, Globe } from "lucide-react";
 
 function formatEmailStatus(person) {
@@ -35,10 +35,14 @@ export default function PersonDetailDrawer({
   onClose,
   onGoToReview,
   onCheckDns,
-  isOffline,
 }) {
   const [dnsInfo, setDnsInfo] = useState(null);
   const [dnsLoading, setDnsLoading] = useState(false);
+
+  useEffect(() => {
+    setDnsInfo(null);
+    setDnsLoading(false);
+  }, [person?.founder_id]);
 
   if (!person) return null;
 
@@ -195,7 +199,7 @@ export default function PersonDetailDrawer({
             <div className="text-sm font-mono text-stone-800">{emailInfo.address}</div>
             <p className="text-xs text-stone-500">{person.email_source}</p>
 
-            {!isOffline && person.startup?.domain && (
+            {person.startup?.domain && (
               <div className="pt-1">
                 <button
                   type="button"

@@ -8,6 +8,26 @@ const SEQUENCE_TABS = [
   { id: "day7", label: "Follow-up (Day 7)" },
 ];
 
+function getClaimTone(status) {
+  if (status === "Present in saved profile" || status === "Evidence-backed") {
+    return "bg-emerald-50 text-emerald-800";
+  }
+  if (
+    status === "Source linked — manual review required" ||
+    status === "User-supplied source — not independently checked" ||
+    status === "User-provided"
+  ) {
+    return "bg-stone-100 text-stone-700";
+  }
+  if (
+    status === "Inferred from profile and directory fields" ||
+    status === "Inferred"
+  ) {
+    return "bg-blue-50 text-blue-800";
+  }
+  return "bg-amber-50 text-amber-800";
+}
+
 export default function EmailReviewStep({
   matches,
   selectedPerson,
@@ -16,7 +36,6 @@ export default function EmailReviewStep({
   onDraftEmail,
   onValidateEmail,
   onSendTest,
-  isOffline,
 }) {
   const [step, setStep] = useState("day0");
   const [subject, setSubject] = useState("");
@@ -78,7 +97,7 @@ export default function EmailReviewStep({
   // Live debounced revalidation after candidate edits subject or body
   useEffect(() => {
     setValidating(false);
-    if (!selectedPerson || isOffline || loadingDraft || (!subject && !body)) return;
+    if (!selectedPerson || loadingDraft || (!subject && !body)) return;
     clearTimeout(validateTimerRef.current);
     const controller = new AbortController();
     validateTimerRef.current = setTimeout(() => {
@@ -290,15 +309,9 @@ export default function EmailReviewStep({
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-medium text-stone-700">{cl.claim_type}</span>
                         <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                            cl.status === "Evidence-backed"
-                              ? "bg-emerald-50 text-emerald-800"
-                              : cl.status === "User-provided"
-                              ? "bg-stone-100 text-stone-700"
-                              : cl.status === "Inferred"
-                              ? "bg-blue-50 text-blue-800"
-                              : "bg-amber-50 text-amber-800"
-                          }`}
+                          className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${getClaimTone(
+                            cl.status
+                          )}`}
                         >
                           {cl.status}
                         </span>
@@ -309,7 +322,9 @@ export default function EmailReviewStep({
                 </div>
               )}
 
-              <p className="text-[11px] text-stone-500">Automated checks are limited to structure and selected profile claims. Review source links and all factual statements yourself before using this draft.</p>
+              <p className="text-[11px] text-stone-500">
+                Automated checks are limited to structure and selected profile claims. Review source links and all factual statements yourself before using this draft.
+              </p>
               {validation.warnings?.length > 0 && (
                 <ul className="space-y-1 text-xs text-amber-800 pt-1">
                   {validation.warnings.map((w, i) => (
@@ -377,7 +392,7 @@ export default function EmailReviewStep({
             <div className="flex justify-end">
               <button
                 type="button"
-                disabled={!canDispatch || isOffline || !candidateEmail}
+                disabled={!canDispatch || !candidateEmail}
                 onClick={handleSelfTestSend}
                 className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium inline-flex items-center gap-2 disabled:opacity-50"
               >

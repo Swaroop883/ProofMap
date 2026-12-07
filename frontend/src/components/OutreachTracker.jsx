@@ -22,7 +22,6 @@ export default function OutreachTracker({
   onUpdateStatus,
   onOpenReview,
   onGoToPeople,
-  isOffline,
 }) {
   return (
     <div className="max-w-4xl mx-auto space-y-5">
@@ -72,7 +71,7 @@ export default function OutreachTracker({
               <div className="flex items-center gap-2 shrink-0">
                 <select
                   value={knownStatus ? status : ""}
-                  disabled={isOffline || status === "Test Sent"}
+                  disabled={status === "Test Sent"}
                   onChange={(e) => onUpdateStatus(item.track_id, e.target.value)}
                   className="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-800 focus:outline-none disabled:opacity-50"
                   aria-label={`Outreach status for ${item.founder_name}`}
@@ -83,7 +82,9 @@ export default function OutreachTracker({
                     </option>
                   )}
                   {status === "Test Sent" && (
-                    <option value="Test Sent" disabled>Test Sent</option>
+                    <option value="Test Sent" disabled>
+                      Test Sent
+                    </option>
                   )}
                   {EDITABLE_STATUS_OPTIONS.map((option) => (
                     <option key={option} value={option}>

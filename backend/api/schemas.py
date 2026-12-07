@@ -4,7 +4,16 @@ from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
-class ProfileUpdateRequest(BaseModel):
+class _BaseSchema(BaseModel):
+    """Cross-version Pydantic v1/v2 compatibility base schema."""
+
+    if not hasattr(BaseModel, "model_dump"):
+
+        def model_dump(self, *args: Any, **kwargs: Any) -> Dict[str, Any]:
+            return self.dict(*args, **kwargs)
+
+
+class ProfileUpdateRequest(_BaseSchema):
     profile_id: str = "cand_active"
     name: str = Field(..., min_length=1, max_length=120)
     email: str = Field(..., min_length=3, max_length=180)
@@ -24,32 +33,32 @@ class ProfileUpdateRequest(BaseModel):
     links: List[str] = Field(default_factory=list)
 
 
-class ExtractTextRequest(BaseModel):
+class ExtractTextRequest(_BaseSchema):
     raw_resume_text: str = Field(default="", max_length=50000)
     hometown_answer: str = Field(default="", max_length=500)
     outside_work_answer: str = Field(default="", max_length=800)
 
 
-class EmailDraftRequest(BaseModel):
+class EmailDraftRequest(_BaseSchema):
     founder_id: str = Field(..., min_length=1)
     step: Literal["day0", "short", "day3", "day7", "initial", "followup"] = "day0"
     use_local_llm: bool = False
 
 
-class EmailValidateRequest(BaseModel):
+class EmailValidateRequest(_BaseSchema):
     founder_id: str = Field(..., min_length=1)
     subject: str = Field(default="", max_length=300)
     body: str = Field(default="", max_length=5000)
 
 
-class SmtpRuntimeConfig(BaseModel):
+class SmtpRuntimeConfig(_BaseSchema):
     host: str = Field(default="smtp.gmail.com", max_length=120)
     port: int = Field(default=465, ge=1, le=65535)
     username: str = Field(default="", max_length=180)
     password: str = Field(default="", max_length=256)
 
 
-class SendTestEmailRequest(BaseModel):
+class SendTestEmailRequest(_BaseSchema):
     founder_id: str = Field(..., min_length=1)
     recipient_email: str = Field(default="", max_length=180)
     send_mode: str = Field(default="TEST_TO_OWN_EMAIL", max_length=40)
@@ -59,12 +68,12 @@ class SendTestEmailRequest(BaseModel):
     smtp: Optional[SmtpRuntimeConfig] = None
 
 
-class TrackerStatusUpdate(BaseModel):
+class TrackerStatusUpdate(_BaseSchema):
     status: Literal["Preview Saved", "Test Sent", "Follow-up Due", "Replied", "Archived"]
     notes: Optional[str] = Field(default=None, max_length=1000)
 
 
-class AddStartupFounderRequest(BaseModel):
+class AddStartupFounderRequest(_BaseSchema):
     startup_name: str = Field(..., min_length=1, max_length=120)
     domain: str = Field(..., min_length=3, max_length=120)
     sector: str = Field(default="AI & DevTools", max_length=80)

@@ -7,7 +7,6 @@ export default function PeopleDirectory({
   onSelectPerson,
   onAddStartup,
   onImportCsv,
-  isOffline,
 }) {
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("ALL");
@@ -125,7 +124,7 @@ export default function PeopleDirectory({
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <label
             className={`px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 inline-flex items-center gap-1.5 ${
-              isOffline || importingCsv ? "opacity-50 pointer-events-none" : "cursor-pointer"
+              importingCsv ? "opacity-50 pointer-events-none" : "cursor-pointer"
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -133,7 +132,7 @@ export default function PeopleDirectory({
             <input
               type="file"
               accept=".csv"
-              disabled={isOffline || importingCsv}
+              disabled={importingCsv}
               onChange={handleCsvPick}
               className="hidden"
             />
@@ -141,9 +140,8 @@ export default function PeopleDirectory({
 
           <button
             type="button"
-            disabled={isOffline}
             onClick={() => setShowAddModal(true)}
-            className="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 inline-flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-medium text-stone-700 inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add startup</span>

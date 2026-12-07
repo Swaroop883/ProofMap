@@ -1,6 +1,7 @@
 """ProofMap FastAPI Application Entrypoint."""
 
 from contextlib import asynccontextmanager
+import inspect
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -10,25 +11,32 @@ from core.config import DEFAULT_DB_PATH, DEFAULT_SEED_JSON, settings
 from core.storage import seed_from_json
 
 
+def _seed_startup() -> None:
+    seed_from_json(DEFAULT_SEED_JSON, DEFAULT_DB_PATH)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    seed_from_json(DEFAULT_SEED_JSON, DEFAULT_DB_PATH)
+    _seed_startup()
     yield
 
+
+_SUPPORTS_LIFESPAN = "lifespan" in inspect.signature(FastAPI.__init__).parameters
 
 app = FastAPI(
     title=f"{settings.app_name} API",
     description="Zero-API-Key Cold Outreach Engine for Indian Startups",
     version=settings.version,
-    lifespan=lifespan,
+    **({"lifespan": lifespan} if _SUPPORTS_LIFESPAN else {"on_startup": [_seed_startup]}),
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.allowed_origins),
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$",
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_headers=["*"],
 )
 
 
